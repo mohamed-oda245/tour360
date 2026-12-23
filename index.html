@@ -14,21 +14,29 @@
     color:#fff;overscroll-behavior:none}
   #app{position:fixed;inset:0;overflow:hidden}
   #viewer{position:absolute;inset:0}
-  .pnlm-container{background:#0a0b0d}
+  #hs-layer{position:absolute;inset:0;z-index:25;pointer-events:none}
+  .hs{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+  .hs button{pointer-events:auto;position:absolute;left:-26px;top:-26px;width:52px;height:52px;border:0;padding:0;
+    background:transparent;display:flex;align-items:center;justify-content:center}
+  .hs .ring{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.9);
+    background:rgba(10,12,16,.45);position:relative;box-shadow:0 0 0 0 rgba(255,255,255,.4);animation:pulse 2.4s infinite}
+  .hs .ring:after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}70%{box-shadow:0 0 0 18px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+  .hs .lbl{position:absolute;left:50%;top:34px;transform:translateX(-50%);white-space:nowrap;
+    background:rgba(8,10,13,.84);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:12px;
+    padding:5px 11px;border-radius:999px;direction:rtl}
+  .hs .lbl small{color:#9aa3ad;font-size:10px;margin-inline-start:5px}
 
-  /* intro */
   #intro{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:18px;background:radial-gradient(120% 80% at 50% 20%,#1b1f26 0%,#0a0b0d 70%);padding:28px}
-  #intro h1{margin:0;font-size:26px;font-weight:600;letter-spacing:.2px}
+  #intro h1{margin:0;font-size:26px;font-weight:600}
   #intro p{margin:0;font-size:13px;color:#9aa3ad}
   #start{margin-top:6px;border:0;border-radius:999px;padding:16px 44px;font-size:17px;font-weight:600;
     background:#fff;color:#111;font-family:inherit;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-  #start:active{transform:scale(.98)}
-  .dotrow{display:flex;gap:6px;margin-top:2px}
+  .dotrow{display:flex;gap:6px}
   .dotrow i{width:6px;height:6px;border-radius:50%;background:#39414b;display:block}
   .dotrow i.on{background:#e8eef5}
 
-  /* top hud */
   #top{position:absolute;top:0;left:0;right:0;z-index:30;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;
     background:linear-gradient(180deg,rgba(6,7,9,.86) 0%,rgba(6,7,9,.45) 60%,rgba(6,7,9,0) 100%);
     display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none}
@@ -37,9 +45,8 @@
   #bar{display:flex;gap:4px;margin-top:9px;width:120px}
   #bar i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.22);display:block}
   #bar i.on{background:#fff}
-  #compass{font-size:11px;color:#8b949e;letter-spacing:.5px;pointer-events:none;padding-top:2px}
+  #compass{font-size:11px;color:#8b949e;letter-spacing:.5px}
 
-  /* bottom */
   #bottom{position:absolute;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(env(safe-area-inset-bottom) + 8px);
     background:linear-gradient(0deg,rgba(6,7,9,.92) 0%,rgba(6,7,9,.55) 55%,rgba(6,7,9,0) 100%)}
   #chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -50,30 +57,17 @@
   .chip s{text-decoration:none;font-size:10px;color:#8b949e}
   .chip.active{background:#fff;color:#0b0d10;border-color:#fff}
   .chip.active s{color:#4a5561}
-  #credits{margin-top:8px;font-size:9px;line-height:1.5;color:#6b7480;text-align:center;direction:ltr;letter-spacing:.1px}
-  #credits span{white-space:nowrap}
-
-  /* hotspots */
-  .hs{cursor:pointer}
-  .hs .ring{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;
-    border:2px solid rgba(255,255,255,.85);background:rgba(10,12,16,.42);
-    box-shadow:0 0 0 0 rgba(255,255,255,.35);animation:pulse 2.4s infinite}
-  .hs .ring:after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;
-    border-radius:50%;background:#fff}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.42)}70%{box-shadow:0 0 0 16px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
-  .hs .lbl{position:absolute;left:50%;top:50%;transform:translate(-50%,26px);white-space:nowrap;
-    background:rgba(8,10,13,.82);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:12px;
-    padding:5px 10px;border-radius:999px;font-family:inherit;direction:rtl}
-  .hs .lbl small{color:#9aa3ad;font-size:10px;margin-inline-start:5px}
-  #hint{position:absolute;left:50%;bottom:132px;transform:translateX(-50%);z-index:31;font-size:12px;color:#cfd6de;
+  #credits{margin-top:8px;font-size:9px;line-height:1.5;color:#6b7480;text-align:center;direction:ltr}
+  #hint{position:absolute;left:50%;bottom:128px;transform:translateX(-50%);z-index:31;font-size:12px;color:#cfd6de;
     background:rgba(8,10,13,.72);border:1px solid rgba(255,255,255,.12);padding:7px 14px;border-radius:999px;
-    transition:opacity .5s;pointer-events:none}
+    transition:opacity .6s;pointer-events:none}
   #hint.gone{opacity:0}
 </style>
 </head>
 <body>
 <div id="app">
   <div id="viewer"></div>
+  <div id="hs-layer"></div>
 
   <div id="top">
     <div>
@@ -84,13 +78,11 @@
     <div id="compass">٣٦٠°</div>
   </div>
 
-  <div id="hint">اسحب لتنظر حولك</div>
+  <div id="hint">اسحب لتنظر حولك · اضغط الدائرة للانتقال</div>
 
   <div id="bottom">
     <div id="chips"></div>
-    <div id="credits">
-      <span>Greg Zaal / Poly Haven, CC0</span> · <span>Greg Zaal / Poly Haven, CC0</span> · <span>Greg Zaal / Poly Haven, CC0</span> · <span>Adrian Kubasa / Poly Haven, CC0</span>
-    </div>
+    <div id="credits">Greg Zaal / Poly Haven, CC0 · Greg Zaal / Poly Haven, CC0 · Greg Zaal / Poly Haven, CC0 · Adrian Kubasa / Poly Haven, CC0</div>
   </div>
 
   <div id="intro">
@@ -212,74 +204,85 @@ function(){Za=!0;clearTimeout(Qa);C&&C.destroy();Sa&&(g.removeEventListener("mou
 $,!1),g.removeEventListener("mouseleave",ma,!1));s.innerHTML="";s.classList.remove("pnlm-container")}}return{viewer:function(g,k){return new Ba(g,k)}}}(window,document);
 </script>
 <script>
-var CONFIG = {"default": {"firstScene": "room", "sceneFadeDuration": 450, "showControls": false, "autoLoad": true, "hfov": 100, "minHfov": 70, "maxHfov": 110, "friction": 0.12, "backgroundColor": [8, 9, 11], "showFullscreenCtrl": false, "dragBlocked": false}, "scenes": {"room": {"type": "equirectangular", "panorama": "room.jpg", "hfov": 100, "hotSpots": [{"pitch": -10, "yaw": 163.8, "type": "scene", "sceneId": "bath", "targetPitch": -4, "targetYaw": -3.6, "cssClass": "hs", "createTooltipFunc": "hsLabel", "createTooltipArgs": {"t": "\u0627\u0644\u062d\u0645\u0627\u0645", "d": "\u0639\u0628\u0631 \u0627\u0644\u0628\u0627\u0628"}}, {"pitch": -10, "yaw": -133.2, "type": "scene", "sceneId": "suite", "targetPitch": -4, "targetYaw": -120.6, "cssClass": "hs", "createTooltipFunc": "hsLabel", "createTooltipArgs": {"t": "\u0627\u0644\u062c\u0646\u0627\u062d", "d": "\u0639\u0628\u0631 \u0627\u0644\u0628\u0627\u0628"}}]}, "bath": {"type": "equirectangular", "panorama": "bath.jpg", "hfov": 100, "hotSpots": [{"pitch": -10, "yaw": -3.6, "type": "scene", "sceneId": "room", "targetPitch": -4, "targetYaw": 163.8, "cssClass": "hs", "createTooltipFunc": "hsLabel", "createTooltipArgs": {"t": "\u063a\u0631\u0641\u0629 \u0627\u0644\u0646\u0648\u0645", "d": "\u0639\u0648\u062f\u0629"}}]}, "suite": {"type": "equirectangular", "panorama": "suite.jpg", "hfov": 100, "hotSpots": [{"pitch": -10, "yaw": -94.3, "type": "scene", "sceneId": "bath2", "targetPitch": -4, "targetYaw": 86.4, "cssClass": "hs", "createTooltipFunc": "hsLabel", "createTooltipArgs": {"t": "\u062d\u0645\u0627\u0645 \u0627\u0644\u062c\u0646\u0627\u062d", "d": "\u0639\u0628\u0631 \u0627\u0644\u0628\u0627\u0628"}}, {"pitch": -10, "yaw": -120.6, "type": "scene", "sceneId": "room", "targetPitch": -4, "targetYaw": -133.2, "cssClass": "hs", "createTooltipFunc": "hsLabel", "createTooltipArgs": {"t": "\u063a\u0631\u0641\u0629 \u0627\u0644\u0646\u0648\u0645", "d": "\u0639\u0648\u062f\u0629"}}]}, "bath2": {"type": "equirectangular", "panorama": "bath2.jpg", "hfov": 100, "hotSpots": [{"pitch": -10, "yaw": 86.4, "type": "scene", "sceneId": "suite", "targetPitch": -4, "targetYaw": -94.3, "cssClass": "hs", "createTooltipFunc": "hsLabel", "createTooltipArgs": {"t": "\u0627\u0644\u062c\u0646\u0627\u062d", "d": "\u0639\u0648\u062f\u0629"}}]}}};
-var IMGS = {room:"room.jpg",bath:"bath.jpg",suite:"suite.jpg",bath2:"bath2.jpg"};
-var ROOMS = [{"id": "room", "n": "غرفة النوم", "d": "١"}, {"id": "bath", "n": "الحمام", "d": "٢"}, {"id": "suite", "n": "الجناح", "d": "٣"}, {"id": "bath2", "n": "حمام الجناح", "d": "٤"}];
-var viewer=null, started=false, visited={room:true}, order=ROOMS.map(function(r){return r.id});
-
-function hsLabel(div,args){
-  var r=document.createElement('div'); r.className='ring';
-  var l=document.createElement('div'); l.className='lbl';
-  l.innerHTML=args.t+(args.d?'<small>'+args.d+'</small>':'');
-  div.appendChild(r); div.appendChild(l);
-}
-window.hsLabel=hsLabel;
+var CONFIG={"default": {"firstScene": "room", "sceneFadeDuration": 420, "showControls": false, "autoLoad": true, "hfov": 100, "minHfov": 70, "maxHfov": 110, "friction": 0.12, "backgroundColor": [8, 9, 11], "showFullscreenCtrl": false}, "scenes": {"room": {"type": "equirectangular", "panorama": "room.jpg", "hfov": 100, "yaw": 150}, "bath": {"type": "equirectangular", "panorama": "bath.jpg", "hfov": 100, "yaw": 0}, "suite": {"type": "equirectangular", "panorama": "suite.jpg", "hfov": 100, "yaw": -100}, "bath2": {"type": "equirectangular", "panorama": "bath2.jpg", "hfov": 100, "yaw": 90}}}, ROOMS=[{"id": "room", "n": "غرفة النوم", "d": "١"}, {"id": "bath", "n": "الحمام", "d": "٢"}, {"id": "suite", "n": "الجناح", "d": "٣"}, {"id": "bath2", "n": "حمام الجناح", "d": "٤"}], HS={"room": [{"to": "bath", "yaw": 163.8, "pitch": -8, "t": "الحمام", "d": "عبر الباب"}, {"to": "suite", "yaw": -133.2, "pitch": -8, "t": "الجناح", "d": "عبر الباب"}], "bath": [{"to": "room", "yaw": -3.6, "pitch": -8, "t": "غرفة النوم", "d": "عودة"}], "suite": [{"to": "bath2", "yaw": -94.3, "pitch": -8, "t": "حمام الجناح", "d": "عبر الباب"}, {"to": "room", "yaw": -120.6, "pitch": -8, "t": "غرفة النوم", "d": "عودة"}], "bath2": [{"to": "suite", "yaw": 86.4, "pitch": -8, "t": "الجناح", "d": "عودة"}]};
+var ORDER=ROOMS.map(function(r){return r.id;});
+var viewer=null, started=false, visited={room:true}, hsEls=[];
 
 function arNum(n){return ['٠','١','٢','٣','٤','٥'][n]||String(n);}
 
 function buildChips(){
-  var wrap=document.getElementById('chips');
-  wrap.innerHTML='';
-  ROOMS.forEach(function(r,i){
+  var wrap=document.getElementById('chips'); wrap.innerHTML='';
+  ROOMS.forEach(function(r){
     var b=document.createElement('button');
     b.className='chip'+(r.id==='room'?' active':'');
     b.innerHTML='<b>'+r.n+'</b><s>'+r.d+'</s>';
-    b.onclick=function(){go(r.id)};
-    b.dataset.id=r.id;
+    b.dataset.id=r.id; b.onclick=function(){go(r.id);};
     wrap.appendChild(b);
   });
 }
 
 function setHud(id){
-  var idx=order.indexOf(id);
-  var room=ROOMS[idx];
-  document.getElementById('roomname').textContent=room.n;
+  var idx=ORDER.indexOf(id);
+  document.getElementById('roomname').textContent=ROOMS[idx].n;
   document.getElementById('count').textContent=arNum(idx+1)+' من '+arNum(4);
   var bars=document.querySelectorAll('#bar i');
-  for(var i=0;i<bars.length;i++) bars[i].className = visited[order[i]]?'on':'';
+  for(var i=0;i<bars.length;i++) bars[i].className=visited[ORDER[i]]?'on':'';
   var chips=document.querySelectorAll('.chip');
   for(var j=0;j<chips.length;j++) chips[j].className='chip'+(chips[j].dataset.id===id?' active':'');
 }
 
-function go(id){
-  if(!viewer) return;
-  visited[id]=true;
-  viewer.loadScene(id);
-  setHud(id);
-  hideHint();
+function buildHs(id){
+  var layer=document.getElementById('hs-layer');
+  layer.innerHTML=''; hsEls=[];
+  (HS[id]||[]).forEach(function(h){
+    var d=document.createElement('div'); d.className='hs';
+    var b=document.createElement('button');
+    b.setAttribute('aria-label',h.t);
+    b.innerHTML='<span class="ring"></span><span class="lbl">'+h.t+'<small>'+h.d+'</small></span>';
+    b.addEventListener('click',function(e){e.preventDefault(); go(h.to);});
+    d.appendChild(b); layer.appendChild(d);
+    hsEls.push({el:d,yaw:h.yaw,pitch:h.pitch});
+  });
+  placeHs();
 }
 
-function hideHint(){var h=document.getElementById('hint'); if(h) h.className='gone';}
+function placeHs(){
+  if(!viewer) return;
+  var el=document.getElementById('viewer');
+  var w=el.clientWidth, h=el.clientHeight;
+  var yaw=viewer.getYaw(), pitch=viewer.getPitch(), hfov=viewer.getHfov();
+  var hfovY=2*Math.atan(Math.tan(hfov*Math.PI/360)*(h/w))*180/Math.PI;
+  hsEls.forEach(function(o){
+    var dy=((o.yaw-yaw+540)%360)-180;
+    if(Math.abs(dy)>hfov*0.62){ o.el.style.display='none'; return; }
+    o.el.style.display='block';
+    var x=w/2+(dy/hfov)*w;
+    var y=h/2-((o.pitch-pitch)/hfovY)*h;
+    var op=1-Math.max(0,(Math.abs(dy)-hfov*0.42)/(hfov*0.2));
+    o.el.style.opacity=Math.max(0,Math.min(1,op)).toFixed(2);
+    o.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+  });
+}
+
+function go(id){
+  if(!viewer) return;
+  visited[id]=true; viewer.loadScene(id); setHud(id); buildHs(id); hideHint();
+}
+function hideHint(){var el=document.getElementById('hint'); if(el) el.className='gone';}
 
 function start(){
   if(started) return; started=true;
   document.getElementById('intro').style.display='none';
-  var cfg=JSON.parse(JSON.stringify(CONFIG));
-  Object.keys(cfg.scenes).forEach(function(k){
-    (cfg.scenes[k].hotSpots||[]).forEach(function(h){
-      if(typeof h.createTooltipFunc==='string') h.createTooltipFunc=window[h.createTooltipFunc];
-    });
-  });
-  viewer=pannellum.viewer('viewer',cfg);
-  viewer.on('scenechange',function(id){setHud(id);});
-  viewer.on('load',function(){setHud(viewer.getScene());});
-  setTimeout(hideHint,4200);
+  viewer=pannellum.viewer('viewer',CONFIG);
+  viewer.on('animate',placeHs);
+  viewer.on('load',function(){placeHs();});
+  setHud('room'); buildHs('room');
+  setTimeout(hideHint,5000);
 }
-
 document.getElementById('start').addEventListener('click',start);
 document.getElementById('start').addEventListener('touchend',function(e){e.preventDefault();start();},{passive:false});
-buildChips();
-setHud('room');
+window.addEventListener('resize',placeHs);
+buildChips(); setHud('room');
 </script>
 </body>
 </html>
