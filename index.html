@@ -265,6 +265,11 @@ function start(){
   if(started) return; started=true;
   document.getElementById('intro').style.display='none';
   var cfg=JSON.parse(JSON.stringify(CONFIG));
+  Object.keys(cfg.scenes).forEach(function(k){
+    (cfg.scenes[k].hotSpots||[]).forEach(function(h){
+      if(typeof h.createTooltipFunc==='string') h.createTooltipFunc=window[h.createTooltipFunc];
+    });
+  });
   viewer=pannellum.viewer('viewer',cfg);
   viewer.on('scenechange',function(id){setHud(id);});
   viewer.on('load',function(){setHud(viewer.getScene());});
