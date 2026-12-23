@@ -276,6 +276,7 @@ function start(){
   viewer=pannellum.viewer('viewer',CONFIG);
   viewer.on('animate',placeHs);
   viewer.on('load',function(){placeHs();});
+  viewer.on('scenechange',function(id){visited[id]=true; setHud(id); buildHs(id);});
   setHud('room'); buildHs('room');
   setTimeout(hideHint,5000);
 }
