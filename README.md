@@ -19,7 +19,8 @@ Replace the four images with that property's own panoramas, keep the scene ids, 
 the hotspots at the rooms they lead to. The tour is one file, so it can be dropped on any
 static host as it is.
 
-## Honest note
+## The photos
 
-The four photos in this repo are the ones the page was built around. They are not measured
-or verified against any real listing: treat them as placeholders for a demo.
+The four panoramas are CC0 images from Poly Haven, by Greg Zaal and Adrian Kubasa; the page
+prints those credits along its bottom edge. They are demo images, not photographs of any
+real listing, and nothing on the page is a measured figure.
